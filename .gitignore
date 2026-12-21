@@ -1,0 +1,10 @@
+data/
+out/
+
+.env
+
+*.swp
+*.swo
+.DS_Store
+__pycache__/
+*.log
