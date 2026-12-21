@@ -35,12 +35,12 @@ mkdir -p "${PROJ_ROOT}/conf"
 
 # Idempotent generation of .env; skip if already exists
 if [[ -f "${ENV_FILE}" ]]; then
-	echo "[INFO] .env file already exitsting,skip generation"
+	echo "[INFO] .env file already existing,skip generation"
 else
 	echo "[INFO] generate .env file"
 	# Copy template and fill in random password
 	cp "${ENV_EXAMPLE}" "${ENV_FILE}"
-	RAND_PASS=$(head -c 16 /dev/urandom.*| base 64 | tr -dr 'a-zA-Z0-9')
+	RAND_PASS=$(head -c 16 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')
 	sed -i.bak "s|WEB_PASSWORD=.*|WEB_PASSWORD=${RAND_PASS}|g" "${ENV_FILE}"
 	rm -f "${ENV_FILE}.bak"
 fi
